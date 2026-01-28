@@ -36,7 +36,9 @@ logs/
 backups/*.sql
 backups/*.dump
 
-# Secrets
-secrets/
+# Secrets (ignore actual secrets but allow examples and docs)
+secrets/*.txt
+!secrets/*.txt.example
+!secrets/README.md
 *.pem
 *.key
