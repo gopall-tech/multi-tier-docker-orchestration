@@ -1,8 +1,6 @@
 # Docker Compose - Development Configuration
 # Multi-tier application stack with health checks and resource limits
 
-version: '3.8'
-
 services:
   # Nginx Reverse Proxy
   nginx:
