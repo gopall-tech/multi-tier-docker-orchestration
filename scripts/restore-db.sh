@@ -10,17 +10,16 @@ if [ -z "$1" ]; then
 fi
 
 BACKUP_FILE="$1"
-CONTAINER_NAME="multi-tier-docker-orchestration-db-1"
 DB_NAME="${POSTGRES_DB:-appdb}"
 DB_USER="${POSTGRES_USER:-postgres}"
 
 echo "Starting restore from: ${BACKUP_FILE}"
 
-# Decompress if needed
+# Decompress if needed (uses docker compose exec so no hardcoded container name)
 if [[ "$BACKUP_FILE" == *.gz ]]; then
-    gunzip -c "${BACKUP_FILE}" | docker exec -i "${CONTAINER_NAME}" psql -U "${DB_USER}" -d "${DB_NAME}"
+    gunzip -c "${BACKUP_FILE}" | docker compose exec -T db psql -U "${DB_USER}" -d "${DB_NAME}"
 else
-    docker exec -i "${CONTAINER_NAME}" psql -U "${DB_USER}" -d "${DB_NAME}" < "${BACKUP_FILE}"
+    docker compose exec -T db psql -U "${DB_USER}" -d "${DB_NAME}" < "${BACKUP_FILE}"
 fi
 
 echo "Restore completed successfully\!"

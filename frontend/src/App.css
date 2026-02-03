@@ -106,6 +106,7 @@ button:active {
   background: #e53e3e;
   padding: 0.5rem 1rem;
   font-size: 0.875rem;
+  transition: background 0.2s;
 }
 
 .delete-btn:hover {
